@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Filpkart Search Bar</title>
+	<link rel="stylesheet" type="text/css" href="searchstyle.css">
+</head>
+<body>
+	<header>
+		<!-- navbar -->
+		<nav class="navbar navbar-light bg-light">
+  <div class="container-fluid " id="header" >
+  	<div class="left">
+  		<!-- flipkart logo -->
+    <div id="logo">
+    	<a class="navbar-brand" href="#">
+      <img src="https://cdn-icons-png.flaticon.com/128/72/72139.png" alt="" width="30" height="24" class="d-inline-block align-text-top">
+      Flipkart
+    </a>
+    </div>
+
+    <!-- travel -->
+    <div id="travel_logo">
+    <a class="navbar-brand" href="#">
+      <img src="https://cdn-icons-png.flaticon.com/128/11835/11835199.png" alt="" width="30" height="24" class="d-inline-block align-text-top">
+      Travel
+    </a>
+    </div>
+  	</div>
+
+    <!-- Location -->
+    <div class="right">
+    <a class="navbar-brand" href="#">
+      <img src="locationicon.jfif" alt="" width="30" height="24" class="d-inline-block align-text-top">
+      Location
+    </a>
+    </div>
+  </div>
+</nav>
+
+<!-- search bar -->
+	<div id = "search">
+		<input type="text" name="" id="product_name" placeholder="Search For Products, Brand and More">
+		<p id="msg"></p>
+		<div class="Product">
+			<div class="cards">
+				<img src="https://images.unsplash.com/photo-1626895872564-b691b6877b83?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+				<h3>Lipstic</h3>
+				<p class="price">200</p>
+			</div>
+			<div class="cards">
+				<img src="https://images.unsplash.com/photo-1782493102847-e063cdf8a314?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+				<h3>Perfume</h3>
+				<p class="price">1200</p>
+			</div>
+			<div class="cards">
+				<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+				<h3>Headset</h3>
+				<p class="price">1500</p>
+			</div>
+			<div class="cards">
+				<img src="https://plus.unsplash.com/premium_photo-1664392147011-2a720f214e01?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+				<h3>Sling Bag</h3>
+				<p class="price">2000</p>
+			</div>
+			<div class="cards">
+				<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+				<h3>Shoes</h3>
+				<p class="price">1200-2000</p>
+			</div>
+			<div class="cards">
+				<img src="https://images.unsplash.com/photo-1665763630810-e6251bdd392d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D">
+				<h3>Serum</h3>
+				<p class="price">700</p>
+			</div>
+		</div>
+	</div>
+	</header>
+
+	<!-- javascript -->
+
+	<script>
+		let search = document.getElementById('product_name');
+		let product  = document.getElementsByClassName('cards');
+
+		search.addEventListener('keyup', ()=>{
+			let value = search.value.toLowerCase();
+			let found = 0;
+
+			for (let i = 0; i < product.length; i++) {
+				let name = product[i].getElementsByTagName("h3")[0].innerText.toLowerCase();
+
+				if(name.includes(value)){
+					product[i].style.display = "block"
+					found ++
+				}
+				else{
+					product[i].style.display = "none"
+				}
+
+				if (value === '') {
+			msg.innerText = '';
+		} else if (found === 0) {
+			msg.innerText = 'Sorry your product is not valid.';
+		} else {
+			msg.innerText = `Congratulation, ${found} product found.`;
+		}
+			}
+		})
+	</script>
+</body>
+</html>
